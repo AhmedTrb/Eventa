@@ -1,0 +1,269 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* 
+  EVENT TICKETING PLATFORM DESIGN SYSTEM
+  ======================================
+  Warm, confident, non-corporate palette
+  Designed for high-stress scenarios (concert drops, sports finals)
+  
+  Primary: Charcoal (#121212 – #1A1A1A)
+  Accent: Burnt Orange/Copper (#D97706 / #C2410C)
+  Secondary: Olive Green (#4D7C0F)
+  Background: Warm Off-White (#FAFAF9)
+  Error: Deep Red (#B91C1C)
+  Success: Muted Emerald (#047857)
+*/
+
+@layer base {
+  :root {
+    /* Background & Foreground */
+    --background: 40 20% 98%; /* Warm off-white #FAFAF9 */
+    --foreground: 0 0% 9%; /* Near-black #171717 */
+
+    /* Card surfaces */
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 9%;
+
+    /* Popover surfaces */
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 9%;
+
+    /* Primary - Charcoal/Near-black for main actions */
+    --primary: 0 0% 9%; /* #171717 */
+    --primary-foreground: 40 20% 98%;
+
+    /* Secondary - Olive Green */
+    --secondary: 85 76% 27%; /* #4D7C0F */
+    --secondary-foreground: 0 0% 100%;
+
+    /* Muted - Warm gray tones */
+    --muted: 40 10% 94%;
+    --muted-foreground: 0 0% 40%;
+
+    /* Accent - Burnt Orange/Copper */
+    --accent: 32 95% 44%; /* #D97706 */
+    --accent-foreground: 0 0% 100%;
+
+    /* Destructive - Deep Red */
+    --destructive: 0 72% 41%; /* #B91C1C */
+    --destructive-foreground: 0 0% 100%;
+
+    /* Success - Muted Emerald */
+    --success: 162 83% 24%; /* #047857 */
+    --success-foreground: 0 0% 100%;
+
+    /* Warning - Amber */
+    --warning: 38 92% 50%;
+    --warning-foreground: 0 0% 9%;
+
+    /* Borders & Inputs */
+    --border: 40 10% 88%;
+    --input: 40 10% 88%;
+    --ring: 32 95% 44%; /* Accent color for focus rings */
+
+    --radius: 0.5rem;
+
+    /* Copper - Deep Orange variant */
+    --copper: 24 78% 47%; /* #C2410C */
+    --copper-foreground: 0 0% 100%;
+
+    /* Sidebar */
+    --sidebar-background: 40 20% 98%;
+    --sidebar-foreground: 0 0% 9%;
+    --sidebar-primary: 0 0% 9%;
+    --sidebar-primary-foreground: 40 20% 98%;
+    --sidebar-accent: 32 95% 44%;
+    --sidebar-accent-foreground: 0 0% 100%;
+    --sidebar-border: 40 10% 88%;
+    --sidebar-ring: 32 95% 44%;
+  }
+
+  .dark {
+    /* Dark mode - Charcoal backgrounds with warm accents */
+    --background: 0 0% 7%; /* #121212 */
+    --foreground: 40 20% 98%;
+
+    --card: 0 0% 10%; /* #1A1A1A */
+    --card-foreground: 40 20% 98%;
+
+    --popover: 0 0% 10%;
+    --popover-foreground: 40 20% 98%;
+
+    --primary: 40 20% 98%;
+    --primary-foreground: 0 0% 9%;
+
+    --secondary: 85 55% 35%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 0 0% 15%;
+    --muted-foreground: 40 10% 65%;
+
+    --accent: 32 95% 50%;
+    --accent-foreground: 0 0% 9%;
+
+    --destructive: 0 62% 50%;
+    --destructive-foreground: 0 0% 100%;
+
+    --success: 162 73% 34%;
+    --success-foreground: 0 0% 100%;
+
+    --warning: 38 92% 50%;
+    --warning-foreground: 0 0% 9%;
+
+    --border: 0 0% 18%;
+    --input: 0 0% 18%;
+    --ring: 32 95% 50%;
+
+    --copper: 24 78% 52%;
+    --copper-foreground: 0 0% 9%;
+
+    --sidebar-background: 0 0% 7%;
+    --sidebar-foreground: 40 20% 98%;
+    --sidebar-primary: 40 20% 98%;
+    --sidebar-primary-foreground: 0 0% 9%;
+    --sidebar-accent: 32 95% 50%;
+    --sidebar-accent-foreground: 0 0% 9%;
+    --sidebar-border: 0 0% 18%;
+    --sidebar-ring: 32 95% 50%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "kern" 1, "liga" 1;
+  }
+
+  /* Typography scale */
+  h1 {
+    @apply text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight font-display;
+  }
+
+  h2 {
+    @apply text-3xl md:text-4xl font-bold tracking-tight font-display;
+  }
+
+  h3 {
+    @apply text-2xl md:text-3xl font-semibold tracking-tight font-display;
+  }
+
+  h4 {
+    @apply text-xl md:text-2xl font-semibold font-display;
+  }
+
+  h5 {
+    @apply text-lg md:text-xl font-medium;
+  }
+
+  h6 {
+    @apply text-base md:text-lg font-medium;
+  }
+}
+
+@layer components {
+  /* Editorial card hover effect */
+  .card-editorial {
+    @apply relative overflow-hidden transition-all duration-300 ease-out;
+  }
+
+  .card-editorial::before {
+    @apply absolute inset-0 bg-gradient-to-t from-foreground/80 via-foreground/20 to-transparent opacity-0 transition-opacity duration-300;
+    content: "";
+  }
+
+  .card-editorial:hover::before {
+    @apply opacity-100;
+  }
+
+  /* Seat states */
+  .seat-available {
+    @apply bg-secondary/20 border-2 border-secondary hover:bg-secondary hover:text-secondary-foreground cursor-pointer transition-all duration-150;
+  }
+
+  .seat-selected {
+    @apply bg-accent text-accent-foreground border-2 border-accent shadow-lg shadow-accent/25 scale-105;
+  }
+
+  .seat-locked {
+    @apply bg-muted border-2 border-muted-foreground/30 cursor-not-allowed opacity-60;
+  }
+
+  .seat-sold {
+    @apply bg-foreground/10 border-2 border-foreground/20 cursor-not-allowed;
+  }
+
+  /* Focus ring with accent color */
+  .focus-ring {
+    @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background;
+  }
+
+  /* Gradient text effect */
+  .gradient-text {
+    @apply bg-gradient-to-r from-accent to-copper bg-clip-text text-transparent;
+  }
+
+  /* Subtle hover lift */
+  .hover-lift {
+    @apply transition-transform duration-200 hover:-translate-y-1;
+  }
+
+  /* Loading pulse animation */
+  .pulse-accent {
+    animation: pulse-accent 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+
+  @keyframes pulse-accent {
+    0%, 100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.6;
+    }
+  }
+
+  /* Queue status animations */
+  .queue-waiting {
+    @apply animate-pulse;
+  }
+
+  .queue-processing {
+    animation: processing 1s ease-in-out infinite;
+  }
+
+  @keyframes processing {
+    0%, 100% {
+      transform: scale(1);
+    }
+    50% {
+      transform: scale(1.02);
+    }
+  }
+}
+
+@layer utilities {
+  /* Smooth scroll behavior */
+  .scroll-smooth {
+    scroll-behavior: smooth;
+  }
+
+  /* Hide scrollbar but allow scrolling */
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Text balance for better readability */
+  .text-balance {
+    text-wrap: balance;
+  }
+}
